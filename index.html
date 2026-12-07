@@ -46,13 +46,17 @@
   </style>
 </head>
 <body>
-
+  <button id="openBtn">Open Popup</button>
+  
   <div class="Header">
     <p>Breaking the cycle of poverty</p>
   </div>
 
   <script>
     alert("Welcome to group 4's webpage!");
+    document.getElementById('openBtn').onclick = () => {
+      alert('Hello! This is a simple popup.');
+    };
   </script>
 
 </body>
