@@ -52,65 +52,27 @@
       display: flex;
       align-items: center;
     }
-
-    #arrowGroup {
+#arrowGroup {
       position: relative;
       display: inline-flex;
       align-items: center;
     }
 
-    .nav-btn {
-      height: 34px;
-      box-sizing: border-box;
-      padding: 0 14px;
-      font-size: 16px;
-      font-weight: bold;
-      font-family: 'Roboto', sans-serif;
-      color: var(--SDG17);
-      background-color: var(--W);
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #dropdownArrow {
-      border-radius: 4px 0 0 4px;
-      border-right: 1px solid #d0d7de;
-      padding: 0 10px;
-    }
-
-    #openBtn {
-      border-radius: 0 4px 4px 0;
-    }
-
-    .nav-btn:hover {
-      background-color: #e6e6e6;
-    }
-
-    /* Invisible hover bridge right below the arrow button */
-    #arrowGroup::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 170px;
-      height: 12px;
-      background: transparent;
-    }
-
-    #arrowGroup:hover #dropdownMenu,
-    #dropdownMenu:hover {
+    /* Show menu when hovering either the arrow group OR the menu itself */
+    #arrowGroup:hover #dropdownMenu {
       display: block;
     }
 
     #dropdownMenu {
       display: none;
       position: absolute;
-      top: calc(100% + 6px);
+      top: 100%;
       left: 0;
+      padding-top: 6px;
       min-width: 170px;
+      z-index: 20;
+    }
+    .dropdown-content {
       background-color: var(--W);
       border: 1px solid #d0d7de;
       border-radius: 4px;
@@ -137,12 +99,16 @@
     <button id="dropdownArrow" class="nav-btn" aria-label="Menu">&#9662;</button>
     <button id="openBtn" class="nav-btn">About Us</button>
 
-    <div id="dropdownMenu">
-      <a href="#meet-the-team" class="menu-item">Meet the Team</a>
-      <a href="#who-we-are" class="menu-item">Who We Are</a>
-      <a href="#gallery" class="menu-item">Gallery</a>
+<div id="arrowGroup">
+      <button id="dropdownArrow" class="nav-btn" aria-label="Menu">&#9662;</button>
+      <div id="dropdownMenu">
+        <div class="dropdown-content">
+          <a href="#meet-the-team" class="menu-item">Meet the Team</a>
+          <a href="#who-we-are" class="menu-item">Who We Are</a>
+          <a href="#gallery" class="menu-item">Gallery</a>
+        </div>
+      </div>
     </div>
-  </div>
   
   <div class="Header" id="mainScreen">
     <p>Breaking the cycle of poverty</p>
@@ -159,7 +125,7 @@
     function openWhitePage() {
       mainScreen.innerHTML = '';
       mainScreen.style.backgroundColor = 'var(--W)';
-      mainScreen.style.borderTop = '40px solid var(--SDG17)';
+      mainScreen.style.borderTop = '50px solid var(--SDG17)';
       navContainer.style.top = '4px';
     }
     openBtn.onclick = openWhitePage;
