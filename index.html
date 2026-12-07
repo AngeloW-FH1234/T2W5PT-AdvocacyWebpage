@@ -43,11 +43,20 @@
       border-top: 50px solid var(--SDG17);
       font-family: 'Roboto', sans-serif;
     }
+
+    /* Container holding the arrow group + About Us button */
     #navContainer {
       position: fixed;
       top: 8px;
       left: 20px;
       z-index: 10;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    /* Hover wrapper for ONLY the arrow button and dropdown menu */
+    #arrowGroup {
+      position: relative;
       display: flex;
       align-items: center;
       padding-bottom: 10px;
@@ -64,11 +73,14 @@
       cursor: pointer;
     }
 
+    /* Dropdown arrow button on the left */
     #dropdownArrow {
       border-radius: 4px 0 0 4px;
       border-right: 1px solid #d0d7de;
       padding: 8px 10px;
     }
+
+    /* About Us button on the right */
     #openBtn {
       border-radius: 0 4px 4px 0;
     }
@@ -76,9 +88,13 @@
     .nav-btn:hover {
       background-color: #e6e6e6;
     }
-    #navContainer:hover #dropdownMenu {
+
+    /* Show dropdown ONLY when hovering the arrow group */
+    #arrowGroup:hover #dropdownMenu {
       display: block;
     }
+
+    /* Dropdown menu list */
     #dropdownMenu {
       display: none;
       position: absolute;
