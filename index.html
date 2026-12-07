@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
-  <style>
+<style>
     :root {
       --W: #FFFFFF;
       --SDG1:  #EB1C30;
@@ -44,26 +44,25 @@
       font-family: 'Roboto', sans-serif;
     }
 
-    /* Container holding the arrow group + About Us button */
     #navContainer {
       position: fixed;
       top: 8px;
       left: 20px;
       z-index: 10;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
     }
 
-    /* Hover wrapper for ONLY the arrow button and dropdown menu */
     #arrowGroup {
       position: relative;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      padding-bottom: 10px;
     }
 
     .nav-btn {
-      padding: 8px 14px;
+      height: 34px;
+      box-sizing: border-box;
+      padding: 0 14px;
       font-size: 16px;
       font-weight: bold;
       font-family: 'Roboto', sans-serif;
@@ -71,16 +70,17 @@
       background-color: var(--W);
       border: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Dropdown arrow button on the left */
     #dropdownArrow {
       border-radius: 4px 0 0 4px;
       border-right: 1px solid #d0d7de;
-      padding: 8px 10px;
+      padding: 0 10px;
     }
 
-    /* About Us button on the right */
     #openBtn {
       border-radius: 0 4px 4px 0;
     }
@@ -89,16 +89,26 @@
       background-color: #e6e6e6;
     }
 
-    /* Show dropdown ONLY when hovering the arrow group */
-    #arrowGroup:hover #dropdownMenu {
+    /* Invisible hover bridge right below the arrow button */
+    #arrowGroup::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 170px;
+      height: 12px;
+      background: transparent;
+    }
+
+    #arrowGroup:hover #dropdownMenu,
+    #dropdownMenu:hover {
       display: block;
     }
 
-    /* Dropdown menu list */
     #dropdownMenu {
       display: none;
       position: absolute;
-      top: calc(100% - 4px);
+      top: calc(100% + 6px);
       left: 0;
       min-width: 170px;
       background-color: var(--W);
