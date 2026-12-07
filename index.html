@@ -43,10 +43,30 @@
       border-top: 50px solid var(--SDG17);
       font-family: 'Roboto', sans-serif;
     }
+
+    #openBtn {
+      position: fixed;
+      top: 8px;
+      right: 20px;
+      z-index: 10;
+      padding: 8px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: 'Roboto', sans-serif;
+      color: var(--SDG17);
+      background-color: var(--W);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #openBtn:hover {
+      background-color: #e6e6e6;
+    }
   </style>
 </head>
 <body>
-  <button id="openBtn">Open Popup</button>
+  <button id="openBtn">About</button>
   
   <div class="Header">
     <p>Breaking the cycle of poverty</p>
@@ -55,7 +75,7 @@
   <script>
     alert("Welcome to group 4's webpage!");
     document.getElementById('openBtn').onclick = () => {
-      alert('Hello! This is a simple popup.');
+      alert('About Group 4: Breaking the cycle of poverty.');
     };
   </script>
 
