@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>"Breaking the cycle of poverty"</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking the cycle of poverty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
-<style>
+  <style>
     :root {
       --W: #FFFFFF;
       --SDG1:  #EB1C30;
@@ -36,6 +38,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding: 20px;
       font-size: 60px;
       font-weight: bold;
       color: var(--W);
@@ -51,8 +54,27 @@
       z-index: 10;
       display: flex;
       align-items: center;
+      gap: 8px;
     }
-#arrowGroup {
+
+    /* Added missing styling for .nav-btn */
+    .nav-btn {
+      background: transparent;
+      color: var(--W);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    #arrowGroup {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -72,6 +94,7 @@
       min-width: 170px;
       z-index: 20;
     }
+
     .dropdown-content {
       background-color: var(--W);
       border: 1px solid #d0d7de;
@@ -95,11 +118,12 @@
   </style>
 </head>
 <body>
+
   <div id="navContainer">
-    <button id="dropdownArrow" class="nav-btn" aria-label="Menu">&#9662;</button>
+    <button id="homeBtn" class="nav-btn">Home</button>
     <button id="openBtn" class="nav-btn">About Us</button>
 
-<div id="arrowGroup">
+    <div id="arrowGroup">
       <button id="dropdownArrow" class="nav-btn" aria-label="Menu">&#9662;</button>
       <div id="dropdownMenu">
         <div class="dropdown-content">
@@ -109,7 +133,8 @@
         </div>
       </div>
     </div>
-  
+  </div> <!-- Closed #navContainer properly -->
+
   <div class="Header" id="mainScreen">
     <p>Breaking the cycle of poverty</p>
   </div>
@@ -118,21 +143,30 @@
     alert("Welcome to group 4's webpage!");
 
     const navContainer = document.getElementById('navContainer');
+    const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const menuItems = document.querySelectorAll('.menu-item');
 
-    function openWhitePage() {
-      mainScreen.innerHTML = '';
+    function openHomePage() {
+      mainScreen.innerHTML = '<p>Breaking the cycle of poverty</p>';
+      mainScreen.style.backgroundColor = 'var(--SDG1)';
+      mainScreen.style.color = 'var(--W)';
+    }
+
+    function openWhitePage(sectionTitle = '') {
+      mainScreen.innerHTML = sectionTitle ? `<p style="color: var(--SDG17);">${sectionTitle}</p>` : '';
       mainScreen.style.backgroundColor = 'var(--W)';
       mainScreen.style.borderTop = '50px solid var(--SDG17)';
-      navContainer.style.top = '4px';
     }
-    openBtn.onclick = openWhitePage;
+
+    homeBtn.onclick = openHomePage;
+    openBtn.onclick = () => openWhitePage('About Us');
+
     menuItems.forEach(item => {
       item.onclick = (e) => {
         e.preventDefault();
-        openWhitePage();
+        openWhitePage(item.textContent);
       };
     });
   </script>
