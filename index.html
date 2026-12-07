@@ -68,14 +68,21 @@
 <body>
   <button id="openBtn">About</button>
   
-  <div class="Header">
+  <div class="Header" id="mainScreen">
     <p>Breaking the cycle of poverty</p>
   </div>
 
   <script>
     alert("Welcome to group 4's webpage!");
-    document.getElementById('openBtn').onclick = () => {
-      alert('About Group 4: Breaking the cycle of poverty.');
+
+    const openBtn = document.getElementById('openBtn');
+    const mainScreen = document.getElementById('mainScreen');
+
+    openBtn.onclick = () => {
+      mainScreen.innerHTML = '';
+      mainScreen.style.backgroundColor = 'var(--W)';
+      mainScreen.style.borderTop = '40px solid var(--SDG17)';
+      openBtn.style.top = '4px';
     };
   </script>
 
