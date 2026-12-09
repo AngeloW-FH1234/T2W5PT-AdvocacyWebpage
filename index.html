@@ -42,6 +42,11 @@
       font-size: 60px;
       font-weight: bold;
       color: var(--W);
+      /* Added background image with a dark tint so the white text remains readable */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://i.ibb.co/VWdWTYT3/received-1212069514814730.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       background-color: var(--SDG1);
       border-top: 50px solid var(--SDG17);
       font-family: 'Roboto', sans-serif;
@@ -102,15 +107,149 @@
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
+    const headerBgImage = "linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://i.ibb.co/VWdWTYT3/received-1212069514814730.jpg')";
 
     function openHomePage() {
       mainScreen.innerHTML = '<p>Breaking the cycle of poverty</p><h6>December 11 2026</h6>';
+      mainScreen.style.backgroundImage = headerBgImage;
       mainScreen.style.backgroundColor = 'var(--SDG1)';
       mainScreen.style.color = 'var(--W)';
     }
 
     function openWhitePage(sectionTitle = '') {
       mainScreen.innerHTML = sectionTitle ? `<p style="color: var(--SDG17);">${sectionTitle}</p>` : '';
+      mainScreen.style.backgroundImage = 'none';
+      mainScreen.style.backgroundColor = 'var(--W)';
+      mainScreen.style.borderTop = '50px solid var(--SDG17)';
+    }
+
+    homeBtn.onclick = openHomePage;
+    openBtn.onclick = () => openWhitePage('About Us');
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking the cycle of poverty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --W: #FFFFFF;
+      --SDG1:  #EB1C30;
+      --SDG4:  #C31F33;
+      --SDG17: #183668;
+      --font-arizona: 'Playfair Display', 'Times New Roman', serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .center-horizontal {
+      text-align: center;
+    }
+
+    .Header {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      font-size: 60px;
+      font-weight: bold;
+      color: var(--W);
+      /* Added background image with a dark tint so the white text remains readable */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://i.ibb.co/VWdWTYT3/received-1212069514814730.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: var(--SDG1);
+      border-top: 50px solid var(--SDG17);
+      font-family: 'Roboto', sans-serif;
+      flex-direction: column;
+    }
+
+    .Header p, .Header h6 {
+      margin: 0;
+    }
+
+    .Header h6 {
+      margin-top: 12px;
+      font-size: 28px;
+    }
+
+    #navContainer {
+      position: fixed;
+      top: 8px;
+      left: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--W);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navContainer">
+    <button id="homeBtn" class="nav-btn">Home</button>
+    <button id="openBtn" class="nav-btn">About Us</button>
+  </div>
+
+  <div class="Header" id="mainScreen">
+    <p>Breaking the cycle of poverty</p>
+    <h6>December 11 2026</h6>
+  </div>
+
+  <script>
+    alert("Welcome to group 4's webpage!");
+
+    const homeBtn = document.getElementById('homeBtn');
+    const openBtn = document.getElementById('openBtn');
+    const mainScreen = document.getElementById('mainScreen');
+    const headerBgImage = "linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://i.ibb.co/VWdWTYT3/received-1212069514814730.jpg')";
+
+    function openHomePage() {
+      mainScreen.innerHTML = '<p>Breaking the cycle of poverty</p><h6>December 11 2026</h6>';
+      mainScreen.style.backgroundImage = headerBgImage;
+      mainScreen.style.backgroundColor = 'var(--SDG1)';
+      mainScreen.style.color = 'var(--W)';
+    }
+
+    function openWhitePage(sectionTitle = '') {
+      mainScreen.innerHTML = sectionTitle ? `<p style="color: var(--SDG17);">${sectionTitle}</p>` : '';
+      mainScreen.style.backgroundImage = 'none';
       mainScreen.style.backgroundColor = 'var(--W)';
       mainScreen.style.borderTop = '50px solid var(--SDG17)';
     }
