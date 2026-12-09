@@ -64,9 +64,15 @@
       z-index: -1;
     }
 
+    /* Overrides centering for the white page */
     .Header.white-page {
       background-color: var(--W);
       color: var(--SDG17);
+      justify-content: flex-start;
+      align-items: flex-start;
+      text-align: left;
+      padding: 40px 20px;
+      overflow-y: auto;
     }
 
     .Header.white-page::before {
@@ -83,6 +89,11 @@
       margin: 12px 0 0 0;
       font-size: clamp(18px, 3vw, 28px);
       font-weight: normal;
+    }
+
+    .about-us-container {
+      width: 100%;
+      max-width: 900px;
     }
 
     .blank-section {
@@ -147,12 +158,19 @@
       window.scrollTo(0, 0);
     }
 
-    function openWhitePage(sectionTitle = '') {
+    function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
-      mainScreen.innerHTML = sectionTitle ? `<h1>${sectionTitle}</h1>` : '';
+      mainScreen.innerHTML = content;
       blankPage.style.display = 'none';
     }
-    const Aboutus = `<h1>Who we are</h1>`;
+
+    const Aboutus = `
+      <div class="about-us-container">
+        <h1>Who we are</h1>
+        <p>Add your Group 4 introduction or mission statement here.</p>
+      </div>
+    `;
+
     homeBtn.addEventListener('click', openHomePage);
     openBtn.addEventListener('click', () => openWhitePage(Aboutus));
   </script>
