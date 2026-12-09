@@ -64,10 +64,9 @@
       z-index: -1;
     }
 
-    /* Top-aligned white page with zero outer padding so the top bar spans full width */
     .Header.white-page {
       background-color: var(--W);
-      color: var(--SDG1);
+      color: var(--SDG17);
       justify-content: flex-start;
       align-items: center;
       text-align: center;
@@ -91,14 +90,23 @@
       font-weight: normal;
     }
 
-    /* 80px secondary header on top */
+    .about-us-container {
+      width: 100%;
+      max-width: 900px;
+      padding: 32px 20px;
+      box-sizing: border-box;
+      text-align: center;
+      color: var(--SDG17);
+    }
+
+    /* 80px secondary header with SDG1 background and SDG4 text */
     .secondary-header {
       width: 100%;
       height: 80px;
       flex-shrink: 0;
       box-sizing: border-box;
-      background-color: var(--SDG17);
-      color: var(--W);
+      background-color: var(--SDG1);
+      color: var(--SDG4);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -118,15 +126,6 @@
       margin: 2px 0 0 0;
       font-size: 13px;
       line-height: 1.2;
-    }
-
-    .about-us-container {
-      width: 100%;
-      max-width: 900px;
-      padding: 32px 20px;
-      box-sizing: border-box;
-      text-align: center;
-      color: var(--SDG1);
     }
 
     .blank-section {
@@ -198,13 +197,13 @@
     }
 
     const Aboutus = `
+      <div class="about-us-container">
+        <h1>About Us</h1>
+      </div>
       <header class="secondary-header">
         <h2>Who we are</h2>
         <p>Add your Group 4 introduction or mission statement here.</p>
       </header>
-      <div class="about-us-container">
-        <h1>About Us</h1>
-      </div>
     `;
 
     homeBtn.addEventListener('click', openHomePage);
