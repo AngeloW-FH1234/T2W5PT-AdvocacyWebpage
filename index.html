@@ -99,7 +99,6 @@
       color: var(--SUBCOLOR);
     }
 
-    
     .about-us-banner {
       position: relative;
       width: 100%;
@@ -346,6 +345,23 @@
         min-height: 170px;
       }
     }
+
+    /* Footer Styling */
+    .site-footer {
+      width: 100%;
+      background-color: var(--W);
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .site-footer h3 {
+      margin: 6px 0;
+      color: #000000;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
   </style>
 </head>
 
@@ -354,7 +370,6 @@
     <button id="homeBtn" class="nav-btn">Home</button>
     <button id="openBtn" class="nav-btn">About Us</button>
   </nav>
-
 
   <main class="Header" id="mainScreen">
     <h1>Breaking the cycle of poverty</h1>
@@ -444,12 +459,16 @@
     </div>
   </section>
 
+  <footer class="site-footer">
+    <h3>&copy; 2026 Grade 8 AP/ICT Integrated Product Task | Statefields School, Inc. All rights reserved.</h3>
+    <h3>Group 4 8A, SY 2026 - 2027</h3>
+  </footer>
+
   <script>
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const blankPage = document.getElementById('blankPage');
-
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
@@ -457,7 +476,6 @@
       blankPage.style.display = 'block';
       window.scrollTo(0, 0);
     }
-
 
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
@@ -542,7 +560,6 @@
         </div>
       </div>
     `;
-
 
     homeBtn.addEventListener('click', openHomePage);
     openBtn.addEventListener('click', () => openWhitePage(Aboutus));
