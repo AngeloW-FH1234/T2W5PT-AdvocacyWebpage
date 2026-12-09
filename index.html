@@ -64,14 +64,14 @@
       z-index: -1;
     }
 
-    /* Top-aligned, horizontally centered text for the white page */
+    /* Top-aligned white page with zero outer padding so the top bar spans full width */
     .Header.white-page {
       background-color: var(--W);
       color: var(--SDG17);
       justify-content: flex-start;
       align-items: center;
       text-align: center;
-      padding: 40px 20px;
+      padding: 0;
       overflow-y: auto;
     }
 
@@ -91,16 +91,11 @@
       font-weight: normal;
     }
 
-    .about-us-container {
-      width: 100%;
-      max-width: 900px;
-      text-align: center;
-    }
-
-    /* 80px secondary header below the main header */
+    /* 80px secondary header at the top of the About page */
     .secondary-header {
       width: 100%;
       height: 80px;
+      flex-shrink: 0;
       box-sizing: border-box;
       background-color: var(--SDG1);
       color: var(--W);
@@ -123,6 +118,14 @@
       margin: 2px 0 0 0;
       font-size: 13px;
       line-height: 1.2;
+    }
+
+    .about-us-container {
+      width: 100%;
+      max-width: 900px;
+      padding: 32px 20px;
+      box-sizing: border-box;
+      text-align: center;
     }
 
     .blank-section {
@@ -170,11 +173,6 @@
     <p class="subtitle">December 11, 2026</p>
   </main>
 
-  <header class="secondary-header" id="secondaryHeader" style="display: none;">
-    <h2>Who we are</h2>
-    <p>Add your Group 4 introduction or mission statement here.</p>
-  </header>
-
   <section class="blank-section" id="blankPage"></section>
 
   <script>
@@ -183,13 +181,11 @@
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
-    const secondaryHeader = document.getElementById('secondaryHeader');
     const blankPage = document.getElementById('blankPage');
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
       mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
-      secondaryHeader.style.display = 'none';
       blankPage.style.display = 'block';
       window.scrollTo(0, 0);
     }
@@ -197,11 +193,14 @@
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
       mainScreen.innerHTML = content;
-      secondaryHeader.style.display = 'flex';
       blankPage.style.display = 'none';
     }
 
     const Aboutus = `
+      <header class="secondary-header">
+        <h2>WHO WE ARE</h2>
+        <p>Add your Group 4 introduction or mission statement here.</p>
+      </header>
       <div class="about-us-container">
         <h1>About Us</h1>
       </div>
