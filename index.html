@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Breaking the Cycle of Poverty</title>
-  
-  <!-- Fixed Google Fonts URLs -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  
+  <title>Breaking the cycle of poverty</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    
     :root {
       --W: #FFFFFF;
       --SDG1: #EB1C30;
@@ -24,12 +22,10 @@
       padding: 0;
       font-family: 'Roboto', sans-serif;
     }
-
-    .scroll-box {
-      max-height: 600px;
-      overflow-y: auto;
+    .scroll-box{
+      max-height:600px;
+      overflow-y: scroll;
     }
-
     .center-horizontal {
       text-align: center;
     }
@@ -41,24 +37,26 @@
       height: 100vh;
       box-sizing: border-box;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 20px;
+      font-size: 60px;
+      font-weight: bold;
       color: var(--W);
       background-color: var(--SDG1);
       border-top: 50px solid var(--SDG17);
+      font-family: 'Roboto', sans-serif;
+      flex-direction: column;
       overflow: hidden;
       z-index: 1;
-      transition: background-color 0.3s ease;
     }
 
     .Header::before {
       content: "";
       position: absolute;
       inset: -15px;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80');
+      background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://ibb.co');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -68,28 +66,24 @@
 
     .Header.white-page {
       background-color: var(--W);
-      color: var(--SDG17);
     }
 
     .Header.white-page::before {
       display: none;
     }
 
-    .Header h1 {
+    .Header p, .Header h6 {
       margin: 0;
-      font-size: clamp(32px, 6vw, 60px);
-      font-weight: bold;
     }
 
-    .Header .subtitle {
-      margin: 12px 0 0 0;
-      font-size: clamp(18px, 3vw, 28px);
-      font-weight: normal;
+    .Header h6 {
+      margin-top: 12px;
+      font-size: 28px;
     }
 
     #navContainer {
       position: fixed;
-      top: 9px;
+      top: 8px;
       left: 20px;
       z-index: 10;
       display: flex;
@@ -107,7 +101,6 @@
       font-weight: bold;
       cursor: pointer;
       font-family: 'Roboto', sans-serif;
-      transition: background-color 0.2s ease;
     }
 
     .nav-btn:hover {
@@ -116,35 +109,33 @@
   </style>
 </head>
 <body>
-  <nav id="navContainer">
+  <div id="navContainer">
     <button id="homeBtn" class="nav-btn">Home</button>
     <button id="openBtn" class="nav-btn">About Us</button>
-  </nav>
-
-  <main class="Header" id="mainScreen">
-    <h1>Breaking the cycle of poverty</h1>
-    <p class="subtitle">December 11, 2026</p>
-  </main>
-
+  </div>
+  <div class="Header" id="mainScreen">
+    <p>Breaking the cycle of poverty</p>
+    <h6>December 11 2026</h6>
+  </div>
   <script>
-    alert("Welcome to Group 4's webpage!");
-
+    alert("Welcome to group 4's webpage!");
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
-      mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
+      mainScreen.innerHTML = '<p>Breaking the cycle of poverty</p><h6>December 11 2026</h6>';
+      mainScreen.style.color = 'var(--W)';
     }
 
     function openWhitePage(sectionTitle = '') {
       mainScreen.classList.add('white-page');
-      mainScreen.innerHTML = sectionTitle ? `<h1>${sectionTitle}</h1>` : '';
+      mainScreen.innerHTML = sectionTitle ? `<p style="color: var(--SDG17);">${sectionTitle}</p>` : '';
     }
 
-    homeBtn.addEventListener('click', openHomePage);
-    openBtn.addEventListener('click', () => openWhitePage('About Us'));
+    homeBtn.onclick = openHomePage;
+    openBtn.onclick = () => openWhitePage('About Us');
   </script>
 </body>
 </html>
