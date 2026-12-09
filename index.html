@@ -97,6 +97,34 @@
       text-align: center;
     }
 
+    /* 80px secondary header below the main header */
+    .secondary-header {
+      width: 100%;
+      height: 80px;
+      box-sizing: border-box;
+      background-color: var(--SDG1);
+      color: var(--W);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .secondary-header h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: bold;
+    }
+
+    .secondary-header p {
+      margin: 2px 0 0 0;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
     .blank-section {
       width: 100%;
       min-height: 100vh;
@@ -142,6 +170,11 @@
     <p class="subtitle">December 11, 2026</p>
   </main>
 
+  <header class="secondary-header" id="secondaryHeader" style="display: none;">
+    <h2>Who we are</h2>
+    <p>Add your Group 4 introduction or mission statement here.</p>
+  </header>
+
   <section class="blank-section" id="blankPage"></section>
 
   <script>
@@ -150,11 +183,13 @@
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
+    const secondaryHeader = document.getElementById('secondaryHeader');
     const blankPage = document.getElementById('blankPage');
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
       mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
+      secondaryHeader.style.display = 'none';
       blankPage.style.display = 'block';
       window.scrollTo(0, 0);
     }
@@ -162,13 +197,13 @@
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
       mainScreen.innerHTML = content;
+      secondaryHeader.style.display = 'flex';
       blankPage.style.display = 'none';
     }
 
     const Aboutus = `
       <div class="about-us-container">
-        <h1>Who we are</h1>
-        <p>Add your Group 4 introduction or mission statement here.</p>
+        <h1>About Us</h1>
       </div>
     `;
 
