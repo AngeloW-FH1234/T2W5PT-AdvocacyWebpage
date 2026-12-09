@@ -7,13 +7,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-
-
-
-
-  
   <style>
     :root {
       --W: #FFFFFF;
@@ -101,142 +96,137 @@
       margin: 12px 0 0 0;
       font-size: clamp(14px, 2vw, 20px);
       font-weight: normal;
-      color:var(--SUBCOLOR);
+      color: var(--SUBCOLOR);
     }
 
-    .about-us-container {
+    /* =========================================
+       ABOUT US PAGE STYLES (Matched to Reference)
+       ========================================= */
+    .about-us-banner {
+      position: relative;
       width: 100%;
-      flex-shrink: 0;
-      padding: 32px 20px;
+      padding: 64px 20px;
       text-align: center;
-      background-color: var(--SDG1);
-      color: var(--SDG17);
+      background-color: var(--SDG17);
+      color: var(--W);
+      overflow: hidden;
+      z-index: 1;
     }
 
-
-    .secondary-header {
-      width: 100%;
-      min-height: 80px;
-      flex-shrink: 0;
-      background-color: var(--W);
-      color: var(--SDG4);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 12px 20px;
-      border-bottom: 1px solid rgba(24, 54, 104, 0.12);
+    .about-us-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(24, 54, 104, 0.85), rgba(24, 54, 104, 0.85)), url('https://media.philstar.com/photos/2026/01/20/a4-1-14_2026-01-20_21-47-19.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
     }
 
-    .secondary-header h2 {
+    .about-us-banner h1 {
       margin: 0;
-      font-size: 20px;
-      line-height: 1.2;
-      font-weight: bold;
+      font-family: 'Roboto', sans-serif;
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 700;
+      color: var(--W);
+      letter-spacing: 0.01em;
     }
 
-    .secondary-header p {
-      margin: 4px 0 0 0;
-      font-size: 13px;
-      line-height: 1.3;
-    }
-
-
-    .home-rows-section {
+    .team-page-wrapper {
       width: 100%;
-      min-height: 100vh;
-      background-color: var(--W);
-      padding: 56px 24px 80px;
-    }
-
-    .rows-container {
       max-width: 1040px;
       margin: 0 auto;
+      padding: 48px 24px 80px;
+      text-align: center;
+      background-color: var(--W);
+    }
+
+    .team-intro {
+      max-width: 780px;
+      margin: 0 auto 52px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #333333;
+    }
+
+    .team-featured {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 56px;
+    }
+
+    .team-section-heading {
+      margin: 0 0 40px 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      color: #0b2239;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px 28px;
+      justify-items: center;
+    }
+
+    .member-card {
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      align-items: center;
+      text-align: center;
+      max-width: 240px;
     }
 
-
-    .content-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 2px solid var(--SDG17);
-    }
-
-    .content-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .image-box {
-      flex: 0 0 300px;
-      width: 300px;
-      aspect-ratio: 4 / 3;
-      background-color: #155A7A;
-      border: 3px solid var(--SDG17);
-      border-radius: 6px;
+    .member-avatar {
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      border: 2px solid var(--SUBCOLOR);
+      background-color: var(--W);
       overflow: hidden;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
-    .image-box img {
+    .member-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .image-fallback {
-      color: var(--W);
-      font-family: var(--font-arizona);
-      font-size: 18px;
-      font-weight: 700;
-      padding: 12px;
-      text-align: center;
-    }
-
-
-    .text-space {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .row-title {
-      margin: 0;
-      font-family: var(--font-arizona);
-      font-size: clamp(20px, 2.4vw, 26px);
-      color: var(--SDG17);
-      line-height: 1.25;
-      padding-bottom: 8px;
-    }
-
-    .row-copy {
-      margin: 0;
+    .member-name {
+      margin: 0 0 6px 0;
       font-size: 15px;
-      line-height: 1.6;
-      color: #1f2937;
-      padding-bottom: 8px;
+      font-weight: 700;
+      color: #0b2239;
     }
 
-    .row-notes {
+    .member-role {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--SDG4);
-      font-weight: 500;
+      font-size: 12.5px;
+      color: #555555;
+      font-weight: 400;
     }
 
+    @media (max-width: 768px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 20px;
+      }
+    }
 
+    @media (max-width: 480px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       NAVIGATION & HOME PAGE PILLARS
+       ========================================= */
     #navContainer {
       position: absolute;
       top: 9px;
@@ -263,7 +253,6 @@
     .nav-btn:hover {
       background-color: rgba(255, 255, 255, 0.15);
     }
-
 
     .pillars-section {
       width: 100%;
@@ -365,15 +354,12 @@
   </style>
 </head>
 
-
-
-
-  
 <body>
   <nav id="navContainer">
     <button id="homeBtn" class="nav-btn">Home</button>
     <button id="openBtn" class="nav-btn">About Us</button>
   </nav>
+
 
   <main class="Header" id="mainScreen">
     <h1>Breaking the cycle of poverty</h1>
@@ -407,7 +393,7 @@
           <img
             src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.pngn"
             alt="Healthcare and Nutrition visual placeholder"
-
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=School+Materials';"
           >
           <div class="pillar-tag">02 · Donation of School Materials to the poor</div>
         </div>
@@ -422,7 +408,6 @@
           <img
             src="https://placehold.co/600x400/C31F33/FFFFFF?text=6767+Placeholder"
             alt="Decent Work and Livelihoods visual placeholder"
-            
           >
           <div class="pillar-tag">03 · A middle class student sharing his knowledge to a lower class student.</div>
         </div>
@@ -437,7 +422,7 @@
           <img
             src="https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg"
             alt="Safe Housing and Infrastructure visual placeholder"
-            
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Transparency';"
           >
           <div class="pillar-tag">04 · Government officials passing secret information the public has no idea about.</div>
         </div>
@@ -452,7 +437,7 @@
           <img
             src="https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png"
             alt="Social Protection and Partnerships visual placeholder"
-
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Teamwork';"
           >
           <div class="pillar-tag">05 · Social Partnerships and Teamwork</div>
         </div>
@@ -464,18 +449,12 @@
     </div>
   </section>
 
-
-
-
-
-  
   <script>
-    alert("Welcome to Group 4's webpage!");
-
     const homeBtn = document.getElementById('homeBtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const blankPage = document.getElementById('blankPage');
+
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
@@ -484,21 +463,91 @@
       window.scrollTo(0, 0);
     }
 
+
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
       mainScreen.innerHTML = content;
       blankPage.style.display = 'none';
+      window.scrollTo(0, 0);
     }
 
     const Aboutus = `
-      <div class="about-us-container">
-        <h1>Meet The Advocacy Team</h1>
+      <div class="about-us-banner">
+        <h1>Meet the Advocacy Team</h1>
       </div>
-      <header class="secondary-header">
-        <h2>Who we are</h2>
-        <p>Add your Group 4 introduction or mission statement here.</p>
-      </header>
+
+      <div class="team-page-wrapper">
+        <p class="team-intro">
+          Group 4 is comprised of dedicated students bonded with the same goal and passion to raise awareness and break the cycle of poverty in our community. Check out the members behind our advocacy project.
+        </p>
+
+        <!-- Featured Leader (Single Centered Profile) -->
+        <div class="team-featured">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/183668/FFFFFF?text=Leader" alt="Group Leader">
+            </div>
+            <h3 class="member-name">Member Name 1</h3>
+            <p class="member-role">Group Leader &amp; Project Coordinator</p>
+          </div>
+        </div>
+
+        <!-- Section Heading -->
+        <h2 class="team-section-heading">Project Members</h2>
+
+        <!-- 3-Column Member Grid -->
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/EB1C30/FFFFFF?text=Member+2" alt="Member 2">
+            </div>
+            <h3 class="member-name">Member Name 2</h3>
+            <p class="member-role">Web Developer</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+3" alt="Member 3">
+            </div>
+            <h3 class="member-name">Member Name 3</h3>
+            <p class="member-role">Content Researcher</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/009DFF/FFFFFF?text=Member+4" alt="Member 4">
+            </div>
+            <h3 class="member-name">Member Name 4</h3>
+            <p class="member-role">Visual &amp; Media Designer</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/183668/FFFFFF?text=Member+5" alt="Member 5">
+            </div>
+            <h3 class="member-name">Member Name 5</h3>
+            <p class="member-role">Copywriter &amp; Translator</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/EB1C30/FFFFFF?text=Member+6" alt="Member 6">
+            </div>
+            <h3 class="member-name">Member Name 6</h3>
+            <p class="member-role">Community Outreach</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+7" alt="Member 7">
+            </div>
+            <h3 class="member-name">Member Name 7</h3>
+            <p class="member-role">Documentation</p>
+          </div>
+        </div>
+      </div>
     `;
+
 
     homeBtn.addEventListener('click', openHomePage);
     openBtn.addEventListener('click', () => openWhitePage(Aboutus));
