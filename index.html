@@ -99,6 +99,10 @@
       color: var(--SUBCOLOR);
     }
 
+    .member-card2 {
+      text-align: center;
+    }
+
     .about-us-banner {
       position: relative;
       width: 100%;
@@ -254,6 +258,7 @@
       background-color: var(--W);
       padding: 56px 24px 80px 24px;
       box-sizing: border-box;
+      text-align: left;
     }
 
     .pillars-container {
@@ -368,6 +373,7 @@
 <body>
   <nav id="navContainer">
     <button id="homeBtn" class="nav-btn">Home</button>
+    <button id="CTABtn" class="nav-btn">OUR CALL TO ACTION</button>
     <button id="openBtn" class="nav-btn">About Us</button>
   </nav>
 
@@ -376,111 +382,26 @@
     <p class="subtitle">December 11, 2026</p>
   </main>
 
-  <section class="pillars-section" id="blankPage" aria-label="Key Focus Areas">
-    <div class="pillars-container">
-      <article class="pillar-row">
-        <div class="pillar-image-box">
-          <img
-            src="https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png"
-            alt="Education Access visual placeholder"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Image+Unavailable';"
-          >
-          <div class="pillar-tag">01 · Donation of Relief goods to the poor</div>
-        </div>
-        <div class="pillar-text-area">
-          <h2 class="pillar-title">Donation Drives</h2>
-          <p class="pillar-paragraph">Health Is Everyone’s Right Everyone 
-            should have an equal opportunity to access healthcare services, 
-            regardless of their economic status. We can help by supporting 
-            community health programs—for instance, by providing donations 
-            to those in need, assisting individuals who are sick, and more. 
-            CALL TO ACTION (NO. 1)</p>
-        </div>
-      </article>
-
-      <article class="pillar-row">
-        <div class="pillar-image-box">
-          <img
-            src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.pngn"
-            alt="Healthcare and Nutrition visual placeholder"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=School+Materials';"
-          >
-          <div class="pillar-tag">02 · Donation of School Materials to the poor</div>
-        </div>
-        <div class="pillar-text-area">
-          <h2 class="pillar-title">Education for all!</h2>
-          <p class="pillar-paragraph">AHHH WALA NAAA</p>
-        </div>
-      </article>
-
-      <article class="pillar-row">
-        <div class="pillar-image-box">
-          <img
-            src="https://placehold.co/600x400/C31F33/FFFFFF?text=6767+Placeholder"
-            alt="Decent Work and Livelihoods visual placeholder"
-          >
-          <div class="pillar-tag">03 · A middle class student sharing his knowledge to a lower class student.</div>
-        </div>
-        <div class="pillar-text-area">
-          <h2 class="pillar-title">Teaching Quality Education</h2>
-          <p class="pillar-paragraph">waiting for final translation</p>
-        </div>
-      </article>
-
-      <article class="pillar-row">
-        <div class="pillar-image-box">
-          <img
-            src="https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg"
-            alt="Safe Housing and Infrastructure visual placeholder"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Transparency';"
-          >
-          <div class="pillar-tag">04 · Government officials passing secret information the public has no idea about.</div>
-        </div>
-        <div class="pillar-text-area">
-          <h2 class="pillar-title">NO SECRETS IN PUBLIC FUNDS</h2>
-          <p class="pillar-paragraph">waiting for final translation</p>
-        </div>
-      </article>
-
-      <article class="pillar-row">
-        <div class="pillar-image-box">
-          <img
-            src="https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png"
-            alt="Social Protection and Partnerships visual placeholder"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Teamwork';"
-          >
-          <div class="pillar-tag">05 · Social Partnerships and Teamwork</div>
-        </div>
-        <div class="pillar-text-area">
-          <h2 class="pillar-title">Social Protection &amp; Community Partnerships</h2>
-          <p class="pillar-paragraph">waiting for final translation</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <footer class="site-footer">
     <h3>&copy; 2026 Grade 8 AP/ICT Integrated Product Task | Statefields School, Inc. All rights reserved.</h3>
-    <h3>Group 4 8A, SY 2026 - 2027</h3>
+    <h3>Group 4 Term 2 8A, SY 2026 - 2027</h3>
   </footer>
 
   <script>
     const homeBtn = document.getElementById('homeBtn');
+    const CTABtn = document.getElementById('CTABtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
-    const blankPage = document.getElementById('blankPage');
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
       mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
-      blankPage.style.display = 'block';
       window.scrollTo(0, 0);
     }
 
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
       mainScreen.innerHTML = content;
-      blankPage.style.display = 'none';
       window.scrollTo(0, 0);
     }
 
@@ -494,35 +415,32 @@
           Group 4 is comprised of dedicated students bonded with the same goal and passion to raise awareness and break the cycle of poverty in our community. Check out the members behind our advocacy project.
         </p>
 
-        <!-- Featured Leader (Single Centered Profile) -->
         <div class="team-featured">
           <div class="member-card">
             <div class="member-avatar">
               <img src="https://placehold.co/300x300/183668/FFFFFF?text=Leader" alt="Group Leader">
             </div>
-            <h3 class="member-name">Leigh Jacinthe O. Uy uy uy</h3>
+            <h3 class="member-name">Leigh Jacinthe O. Uy</h3>
             <p class="member-role">Group Leader &amp; Project Coordinator</p>
           </div>
         </div>
 
-        <!-- Section Heading -->
         <h2 class="team-section-heading">Project Members</h2>
 
-        <!-- 3-Column Member Grid -->
         <div class="team-grid">
           <div class="member-card">
             <div class="member-avatar">
               <img src="https://placehold.co/300x300/EB1C30/FFFFFF?text=Member+2" alt="Member 2">
             </div>
-            <h3 class="member-name">Member Name 2</h3>
-            <p class="member-role">Web Developer</p>
+            <h3 class="member-name">Joseph Angelo J. Almeñana</h3>
+            <p class="member-role">Coder 1</p>
           </div>
 
           <div class="member-card">
             <div class="member-avatar">
               <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+3" alt="Member 3">
             </div>
-            <h3 class="member-name">Member Name 3</h3>
+            <h3 class="member-name"></h3>
             <p class="member-role">Content Researcher</p>
           </div>
 
@@ -530,7 +448,7 @@
             <div class="member-avatar">
               <img src="https://placehold.co/300x300/009DFF/FFFFFF?text=Member+4" alt="Member 4">
             </div>
-            <h3 class="member-name">Member Name 4</h3>
+            <h3 class="member-name">Rhian Karylle M. Mejia</h3>
             <p class="member-role">Visual &amp; Media Designer</p>
           </div>
 
@@ -557,12 +475,106 @@
             <h3 class="member-name">Member Name 7</h3>
             <p class="member-role">Documentation</p>
           </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+8" alt="Member 8">
+            </div>
+            <h3 class="member-name">Member Name 8</h3>
+            <p class="member-role">Documentation</p>
+          </div>
         </div>
       </div>
     `;
 
+    const CalltoAction = `
+      <section class="pillars-section" id="blankPage" aria-label="Key Focus Areas">
+        <div class="pillars-container">
+          <article class="pillar-row">
+            <div class="pillar-image-box">
+              <img
+                src="https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png"
+                alt="Education Access visual placeholder"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Image+Unavailable';"
+              >
+              <div class="pillar-tag">01 · Donation of Relief goods to the poor</div>
+            </div>
+            <div class="pillar-text-area">
+              <h2 class="pillar-title">Donation Drives</h2>
+              <p class="pillar-paragraph">Health Is Everyone’s Right Everyone 
+                should have an equal opportunity to access healthcare services, 
+                regardless of their economic status. We can help by supporting 
+                community health programs—for instance, by providing donations 
+                to those in need, assisting individuals who are sick, and more. 
+                CALL TO ACTION (NO. 1)</p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-image-box">
+              <img
+                src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.pngn"
+                alt="Healthcare and Nutrition visual placeholder"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=School+Materials';"
+              >
+              <div class="pillar-tag">02 · Donation of School Materials to the poor</div>
+            </div>
+            <div class="pillar-text-area">
+              <h2 class="pillar-title">Education for all!</h2>
+              <p class="pillar-paragraph">AHHH WALA NAAA</p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-image-box">
+              <img
+                src="https://placehold.co/600x400/C31F33/FFFFFF?text=6767+Placeholder"
+                alt="Decent Work and Livelihoods visual placeholder"
+              >
+              <div class="pillar-tag">03 · A middle class student sharing his knowledge to a lower class student.</div>
+            </div>
+            <div class="pillar-text-area">
+              <h2 class="pillar-title">Teaching Quality Education</h2>
+              <p class="pillar-paragraph">waiting for final translation</p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-image-box">
+              <img
+                src="https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg"
+                alt="Safe Housing and Infrastructure visual placeholder"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Transparency';"
+              >
+              <div class="pillar-tag">04 · Government officials passing secret information the public has no idea about.</div>
+            </div>
+            <div class="pillar-text-area">
+              <h2 class="pillar-title">NO SECRETS IN PUBLIC FUNDS</h2>
+              <p class="pillar-paragraph">waiting for final translation</p>
+            </div>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-image-box">
+              <img
+                src="https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png"
+                alt="Social Protection and Partnerships visual placeholder"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Partnerships';"
+              >
+              <div class="pillar-tag">05 · Social Partnerships and Teamwork</div>
+            </div>
+            <div class="pillar-text-area">
+              <h2 class="pillar-title">Social Protection &amp; Community Partnerships</h2>
+              <p class="pillar-paragraph">waiting for final translation</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    `;
+
     homeBtn.addEventListener('click', openHomePage);
     openBtn.addEventListener('click', () => openWhitePage(Aboutus));
+    CTABtn.addEventListener('click', () => openWhitePage(CalltoAction));
   </script>
 </body>
 </html>
