@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://placehold.co" crossorigin>
 
   <link rel="preload" as="image" href="https://media.philstar.com/photos/2026/01/20/a4-1-14_2026-01-20_21-47-19.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="" fetchpriority=high
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -25,7 +24,7 @@
       --font-arizona: 'Playfair Display', 'Times New Roman', serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -130,6 +129,29 @@
     .social-issue-box p {
       margin: 0;
       font-size: 17px;
+      line-height: 1.7;
+      color: #111111;
+    }
+
+    .social-issues-rows {
+      max-width: 780px;
+      margin: 28px auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .social-issue-row-box {
+      padding: 24px 28px;
+      border: 2px solid var(--SDG17);
+      background-color: #f8faff;
+      box-shadow: 6px 6px 0px var(--SDG17);
+      text-align: left;
+    }
+
+    .social-issue-row-box p {
+      margin: 0;
+      font-size: 16px;
       line-height: 1.7;
       color: #111111;
     }
@@ -426,7 +448,24 @@
         a vast disparity—one student studies
         in a dilapidated facility lacking proper
         resources, while the other is in a well-maintained,
-        modern classroom. Education should be equal for everyone.</p>
+        modern classroom. Dapat pantay ang edukasyon para sa lahat.</p>
+    </div>
+
+    <div class="social-issues-rows">
+      <div class="social-issue-row-box">
+        <p><strong>THE SOCIAL ISSUE: THE EDUCATION AND HEALTH GAP</strong><br>
+        <strong>CAPTION BY AEDAM:</strong> They share a single dream: to learn. Yet, the image reveals a stark disparity—one child studies in a dilapidated facility lacking basic resources, while the other is in a well-maintained, modern classroom. Education should be equitable for all.</p>
+      </div>
+
+      <div class="social-issue-row-box">
+        <p><strong>THE SOCIAL ISSUE: SOCIAL INEQUALITY</strong><br>
+        <strong>CAPTION BY STEF:</strong> Everyone has expectations they are meant to fulfill, but let us not forget to treat others equally. Some find it easy to rise, while others continue to carry the heavy burden of life’s problems and challenges.</p>
+      </div>
+
+      <div class="social-issue-row-box">
+        <p><strong>THE SOCIAL ISSUE: Poverty and Financial Hardship</strong><br>
+        <strong>CAPTION BY CJ (REVISED VER.):</strong> Life is incredibly difficult. No matter what happens to me, it seems everything still comes with a price. I just keep fighting, day after day. Instead of being able to focus solely on my studies, I’m hit with a relentless, seemingly endless stream of bills and payment deadlines.</p>
+      </div>
     </div>
   </div>
 
@@ -441,7 +480,9 @@
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const socialIssueSection = document.getElementById('socialIssueSection');
-    const PREFETCH = [
+
+    // Background image URLs to warm in the browser cache once the initial page is idle
+    const IMAGE_URLS_TO_PREFETCH = [
       'https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png',
       'https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png',
       'https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png',
@@ -458,14 +499,14 @@
     ];
 
     function prefetchImages() {
-      PREFETCH.forEach((url) => {
+      IMAGE_URLS_TO_PREFETCH.forEach((url) => {
         const img = new Image();
         img.decoding = 'async';
         img.src = url;
       });
     }
 
-
+    // Trigger background prefetch after initial load so it doesn't slow down the Home screen
     if ('requestIdleCallback' in window) {
       window.addEventListener('load', () => requestIdleCallback(prefetchImages));
     } else {
