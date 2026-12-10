@@ -299,11 +299,21 @@
       }
     }
 
+    /* Navigation Bar Layout: Left & Right Alignment */
     #navContainer {
       position: absolute;
       top: 9px;
       left: 20px;
+      right: 20px;
       z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-group {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -324,6 +334,97 @@
 
     .nav-btn:hover {
       background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 600px) {
+      #navContainer {
+        left: 10px;
+        right: 10px;
+        top: 8px;
+      }
+      .nav-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+    }
+
+    /* Enlightenment Popup Modal Styles */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+
+      /* Hidden by default */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-box {
+      background: #f8faff;
+      color: #111111;
+      padding: 28px 32px;
+      border: 2px solid var(--SDG17);
+      border-radius: 0px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: 8px 8px 0px var(--SDG17);
+      position: relative;
+      text-align: left;
+
+      transform: scale(0.85);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-overlay.active .popup-box {
+      transform: scale(1);
+    }
+
+    .popup-box h2 {
+      margin: 0 0 14px 0;
+      padding-right: 28px;
+      font-family: var(--font-arizona);
+      font-size: clamp(22px, 3vw, 26px);
+      color: var(--SDG17);
+      border-bottom: 2px solid var(--SDG17);
+      padding-bottom: 8px;
+    }
+
+    .popup-box p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #111111;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 26px;
+      line-height: 1;
+      background: none;
+      border: none;
+      color: var(--SDG17);
+      cursor: pointer;
+      padding: 2px 6px;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--SDG1);
+      transform: scale(1.1);
     }
 
     .pillars-section {
@@ -446,11 +547,26 @@
 </head>
 
 <body>
+  <!-- Top Navigation Bar -->
   <nav id="navContainer">
-    <button id="homeBtn" class="nav-btn">Home</button>
-    <button id="CTABtn" class="nav-btn">OUR CALL TO ACTION</button>
-    <button id="openBtn" class="nav-btn">About Us</button>
+    <div class="nav-group">
+      <button id="homeBtn" class="nav-btn">Home</button>
+      <button id="CTABtn" class="nav-btn">OUR CALL TO ACTION</button>
+    </div>
+    <div class="nav-group">
+      <button id="enlightenmentBtn" class="nav-btn">Enlightenment</button>
+      <button id="openBtn" class="nav-btn">About Us</button>
+    </div>
   </nav>
+
+  <!-- Enlightenment Modal Popup -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button class="close-btn" id="closePopup" aria-label="Close">&times;</button>
+      <h2 id="popupTitle">Enlightenment &amp; Liberalism</h2>
+      <p>Liberalism is an ideology rooted in the Enlightenment—championed by thinkers like John Locke—that promotes freedom, equality, and human rights to ensure everyone has a fair chance in life. Currently, our images highlight social inequality, financial burdens, and disparities in education and healthcare—realities that cause many students and citizens to struggle, while others find it easy to get ahead. Through our advocacy, we call for equitable access to education and healthcare, as well as fair economic support, so that everyone may possess the genuine freedom to succeed in their lives.</p>
+    </div>
+  </div>
 
   <main class="Header" id="mainScreen">
     <h1>Breaking the cycle of poverty</h1>
@@ -497,6 +613,34 @@
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const socialIssueSection = document.getElementById('socialIssueSection');
+
+    // Popup Modal Elements & Logic
+    const enlightenmentBtn = document.getElementById('enlightenmentBtn');
+    const closePopupBtn = document.getElementById('closePopup');
+    const popupOverlay = document.getElementById('popupOverlay');
+
+    function openPopup() {
+      popupOverlay.classList.add('active');
+    }
+
+    function closePopup() {
+      popupOverlay.classList.remove('active');
+    }
+
+    enlightenmentBtn.addEventListener('click', openPopup);
+    closePopupBtn.addEventListener('click', closePopup);
+
+    popupOverlay.addEventListener('click', (event) => {
+      if (event.target === popupOverlay) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && popupOverlay.classList.contains('active')) {
+        closePopup();
+      }
+    });
 
     // Background image URLs to warm in the browser cache once the initial page is idle
     const IMAGE_URLS_TO_PREFETCH = [
