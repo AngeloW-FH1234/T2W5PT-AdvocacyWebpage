@@ -426,7 +426,7 @@
         a vast disparity—one student studies
         in a dilapidated facility lacking proper
         resources, while the other is in a well-maintained,
-        modern classroom. Dapat pantay ang edukasyon para sa lahat.</p>
+        modern classroom. Education should be equal for everyone.</p>
     </div>
   </div>
 
@@ -441,9 +441,7 @@
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
     const socialIssueSection = document.getElementById('socialIssueSection');
-
-    // Background image URLs to warm in the browser cache once the initial page is idle
-    const IMAGE_URLS_TO_PREFETCH = [
+    const PREFETCH = [
       'https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png',
       'https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png',
       'https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png',
@@ -460,14 +458,14 @@
     ];
 
     function prefetchImages() {
-      IMAGE_URLS_TO_PREFETCH.forEach((url) => {
+      PREFETCH.forEach((url) => {
         const img = new Image();
         img.decoding = 'async';
         img.src = url;
       });
     }
 
-    // Trigger background prefetch after initial load so it doesn't slow down the Home screen
+
     if ('requestIdleCallback' in window) {
       window.addEventListener('load', () => requestIdleCallback(prefetchImages));
     } else {
