@@ -133,27 +133,44 @@
       color: #111111;
     }
 
-    .social-issues-rows {
-      max-width: 780px;
-      margin: 28px auto 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .social-issues-row {
+      max-width: 1140px;
+      margin: 32px auto 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .social-issue-row-box {
-      padding: 24px 28px;
+    .social-issue-col-box {
+      padding: 24px 22px;
       border: 2px solid var(--SDG17);
       background-color: #f8faff;
       box-shadow: 6px 6px 0px var(--SDG17);
       text-align: left;
+      display: flex;
+      flex-direction: column;
     }
 
-    .social-issue-row-box p {
+    .social-issue-col-header {
+      margin: 0 0 1em 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--SDG17);
+    }
+
+    .social-issue-col-body {
       margin: 0;
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 15.5px;
+      line-height: 1.75;
       color: #111111;
+    }
+
+    @media (max-width: 900px) {
+      .social-issues-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .member-card2 {
@@ -451,20 +468,20 @@
         modern classroom. Dapat pantay ang edukasyon para sa lahat.</p>
     </div>
 
-    <div class="social-issues-rows">
-      <div class="social-issue-row-box">
-        <p><strong>THE SOCIAL ISSUE: THE EDUCATION AND HEALTH GAP</strong><br>
-        <strong>CAPTION BY AEDAM:</strong> They share a single dream: to learn. Yet, the image reveals a stark disparity—one child studies in a dilapidated facility lacking basic resources, while the other is in a well-maintained, modern classroom. Education should be equitable for all.</p>
+    <div class="social-issues-row">
+      <div class="social-issue-col-box">
+        <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: THE EDUCATION AND HEALTH GAP<br>CAPTION BY AEDAM</strong></p>
+        <p class="social-issue-col-body">They share a single dream: to learn. Yet, the image reveals a stark disparity—one child studies in a dilapidated facility lacking basic resources, while the other is in a well-maintained, modern classroom. Education should be equitable for all.</p>
       </div>
 
-      <div class="social-issue-row-box">
-        <p><strong>THE SOCIAL ISSUE: SOCIAL INEQUALITY</strong><br>
-        <strong>CAPTION BY STEF:</strong> Everyone has expectations they are meant to fulfill, but let us not forget to treat others equally. Some find it easy to rise, while others continue to carry the heavy burden of life’s problems and challenges.</p>
+      <div class="social-issue-col-box">
+        <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: SOCIAL INEQUALITY<br>CAPTION BY STEF</strong></p>
+        <p class="social-issue-col-body">Everyone has expectations they are meant to fulfill, but let us not forget to treat others equally. Some find it easy to rise, while others continue to carry the heavy burden of life’s problems and challenges.</p>
       </div>
 
-      <div class="social-issue-row-box">
-        <p><strong>THE SOCIAL ISSUE: Poverty and Financial Hardship</strong><br>
-        <strong>CAPTION BY CJ (REVISED VER.):</strong> Life is incredibly difficult. No matter what happens to me, it seems everything still comes with a price. I just keep fighting, day after day. Instead of being able to focus solely on my studies, I’m hit with a relentless, seemingly endless stream of bills and payment deadlines.</p>
+      <div class="social-issue-col-box">
+        <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: POVERTY AND FINANCIAL HARDSHIP<br>CAPTION BY CJ (REVISED VER.)</strong></p>
+        <p class="social-issue-col-body">Life is incredibly difficult. No matter what happens to me, it seems everything still comes with a price. I just keep fighting, day after day. Instead of being able to focus solely on my studies, I’m hit with a relentless, seemingly endless stream of bills and payment deadlines.</p>
       </div>
     </div>
   </div>
