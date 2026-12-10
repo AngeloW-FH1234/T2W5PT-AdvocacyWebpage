@@ -299,7 +299,7 @@
       }
     }
 
-    /* Navigation Bar Layout: Left & Right Alignment */
+
     #navContainer {
       position: absolute;
       top: 9px;
@@ -348,7 +348,7 @@
       }
     }
 
-    /* Enlightenment Popup Modal Styles */
+
     .popup-overlay {
       position: fixed;
       inset: 0;
@@ -360,7 +360,7 @@
       align-items: center;
       padding: 20px;
 
-      /* Hidden by default */
+
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -547,7 +547,7 @@
 </head>
 
 <body>
-  <!-- Top Navigation Bar -->
+
   <nav id="navContainer">
     <div class="nav-group">
       <button id="homeBtn" class="nav-btn">Home</button>
@@ -559,7 +559,7 @@
     </div>
   </nav>
 
-  <!-- Enlightenment Modal Popup -->
+
   <div class="popup-overlay" id="popupOverlay">
     <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
       <button class="close-btn" id="closePopup" aria-label="Close">&times;</button>
@@ -614,7 +614,7 @@
     const mainScreen = document.getElementById('mainScreen');
     const socialIssueSection = document.getElementById('socialIssueSection');
 
-    // Popup Modal Elements & Logic
+
     const enlightenmentBtn = document.getElementById('enlightenmentBtn');
     const closePopupBtn = document.getElementById('closePopup');
     const popupOverlay = document.getElementById('popupOverlay');
@@ -642,7 +642,7 @@
       }
     });
 
-    // Background image URLs to warm in the browser cache once the initial page is idle
+
     const IMAGE_URLS_TO_PREFETCH = [
       'https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png',
       'https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png',
@@ -667,7 +667,7 @@
       });
     }
 
-    // Trigger background prefetch after initial load so it doesn't slow down the Home screen
+
     if ('requestIdleCallback' in window) {
       window.addEventListener('load', () => requestIdleCallback(prefetchImages));
     } else {
