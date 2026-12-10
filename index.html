@@ -98,9 +98,36 @@
       font-weight: normal;
       color: var(--SUBCOLOR);
     }
+
     .SocialIssue {
       text-align: center;
+      padding: 48px 20px;
+      background-color: var(--W);
     }
+
+    .SocialIssue h1 {
+      margin: 0 0 28px 0;
+      font-size: clamp(24px, 4vw, 36px);
+      color: var(--SDG17);
+    }
+
+    .social-issue-box {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      border: 2px solid var(--SDG17);
+      background-color: #f8faff;
+      box-shadow: 6px 6px 0px var(--SDG17);
+      text-align: center;
+    }
+
+    .social-issue-box p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #111111;
+    }
+
     .member-card2 {
       text-align: center;
     }
@@ -383,8 +410,12 @@
     <h1>Breaking the cycle of poverty</h1>
     <p class="subtitle">December 11, 2026</p>
   </main>
-  <div class = "SocialIssue" id="mainScreen">
+
+  <div class="SocialIssue" id="socialIssueSection">
     <h1>EDUCATION AND HEALTH GAP</h1>
+    <div class="social-issue-box">
+      <p>Iisang pangarap lang ang mayroon sila: ang matuto. Pero sa larawan, makikita ang malaking agwat — ang isa ay nag-aaral sa sira at kulang na pasilidad, habang ang isa ay nasa maayos at modernong silid. Dapat pantay ang edukasyon para sa lahat.</p>
+    </div>
   </div>
 
   <footer class="site-footer">
@@ -392,24 +423,24 @@
     <h3>Group 4 Term 2 8A, SY 2026 - 2027</h3>
   </footer>
 
-
-
-  
   <script>
     const homeBtn = document.getElementById('homeBtn');
     const CTABtn = document.getElementById('CTABtn');
     const openBtn = document.getElementById('openBtn');
     const mainScreen = document.getElementById('mainScreen');
+    const socialIssueSection = document.getElementById('socialIssueSection');
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
       mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
+      socialIssueSection.style.display = 'block';
       window.scrollTo(0, 0);
     }
 
     function openWhitePage(content = '') {
       mainScreen.classList.add('white-page');
       mainScreen.innerHTML = content;
+      socialIssueSection.style.display = 'none';
       window.scrollTo(0, 0);
     }
 
