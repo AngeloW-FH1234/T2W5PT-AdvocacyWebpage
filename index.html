@@ -7,6 +7,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://media.philstar.com" crossorigin>
+  <link rel="preconnect" href="https://i.ibb.co" crossorigin>
+  <link rel="preconnect" href="https://placehold.co" crossorigin>
+
+  <link rel="preload" as="image" href="https://media.philstar.com/photos/2026/01/20/a4-1-14_2026-01-20_21-47-19.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="" fetchpriority=high
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -52,6 +58,7 @@
       text-align: center;
       padding: 20px;
       color: var(--W);
+      background-color: var(--SDG17);
       border-top: 50px solid var(--SDG17);
       overflow: hidden;
       z-index: 1;
@@ -66,6 +73,7 @@
       background-position: center;
       background-repeat: no-repeat;
       filter: blur(6px);
+      will-change: transform;
       z-index: -1;
     }
 
@@ -210,7 +218,7 @@
       height: 165px;
       border-radius: 50%;
       border: 2px solid var(--SUBCOLOR);
-      background-color: var(--W);
+      background-color: #eef3f9;
       overflow: hidden;
       margin-bottom: 16px;
       display: flex;
@@ -321,9 +329,11 @@
     .pillar-image-box img {
       width: 100%;
       height: 100%;
+      aspect-ratio: 3 / 2;
       object-fit: cover;
       display: block;
       border-radius: 0px;
+      background-color: var(--SDG17);
     }
 
     .pillar-tag {
@@ -432,6 +442,38 @@
     const mainScreen = document.getElementById('mainScreen');
     const socialIssueSection = document.getElementById('socialIssueSection');
 
+    // Background image URLs to warm in the browser cache once the initial page is idle
+    const IMAGE_URLS_TO_PREFETCH = [
+      'https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png',
+      'https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png',
+      'https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png',
+      'https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg',
+      'https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png',
+      'https://placehold.co/300x300/183668/FFFFFF.webp?text=Leader',
+      'https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Member+2',
+      'https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+3',
+      'https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Member+4',
+      'https://placehold.co/300x300/183668/FFFFFF.webp?text=Member+5',
+      'https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Member+6',
+      'https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+7',
+      'https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+8'
+    ];
+
+    function prefetchImages() {
+      IMAGE_URLS_TO_PREFETCH.forEach((url) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+      });
+    }
+
+    // Trigger background prefetch after initial load so it doesn't slow down the Home screen
+    if ('requestIdleCallback' in window) {
+      window.addEventListener('load', () => requestIdleCallback(prefetchImages));
+    } else {
+      window.addEventListener('load', () => setTimeout(prefetchImages, 300));
+    }
+
     function openHomePage() {
       mainScreen.classList.remove('white-page');
       mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
@@ -459,7 +501,7 @@
         <div class="team-featured">
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/183668/FFFFFF?text=Leader" alt="Group Leader">
+              <img src="https://placehold.co/300x300/183668/FFFFFF.webp?text=Leader" alt="Group Leader" width="165" height="165" decoding="async" fetchpriority="high">
             </div>
             <h3 class="member-name">Leigh Jacinthe O. Uy</h3>
             <p class="member-role">Group Leader &amp; Project Coordinator</p>
@@ -471,7 +513,7 @@
         <div class="team-grid">
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/EB1C30/FFFFFF?text=Member+2" alt="Member 2">
+              <img src="https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Member+2" alt="Member 2" width="165" height="165" decoding="async">
             </div>
             <h3 class="member-name">Joseph Angelo J. Almeñana</h3>
             <p class="member-role">Coder 1</p>
@@ -479,7 +521,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+3" alt="Member 3">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+3" alt="Member 3" width="165" height="165" decoding="async">
             </div>
             <h3 class="member-name"></h3>
             <p class="member-role">Content Researcher</p>
@@ -487,7 +529,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/009DFF/FFFFFF?text=Member+4" alt="Member 4">
+              <img src="https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Member+4" alt="Member 4" width="165" height="165" decoding="async">
             </div>
             <h3 class="member-name">Rhian Karylle M. Mejia</h3>
             <p class="member-role">Visual &amp; Media Designer</p>
@@ -495,7 +537,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/183668/FFFFFF?text=Member+5" alt="Member 5">
+              <img src="https://placehold.co/300x300/183668/FFFFFF.webp?text=Member+5" alt="Member 5" width="165" height="165" loading="lazy" decoding="async">
             </div>
             <h3 class="member-name">Member Name 5</h3>
             <p class="member-role">Copywriter &amp; Translator</p>
@@ -503,7 +545,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/EB1C30/FFFFFF?text=Member+6" alt="Member 6">
+              <img src="https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Member+6" alt="Member 6" width="165" height="165" loading="lazy" decoding="async">
             </div>
             <h3 class="member-name">Member Name 6</h3>
             <p class="member-role">Community Outreach</p>
@@ -511,7 +553,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+7" alt="Member 7">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+7" alt="Member 7" width="165" height="165" loading="lazy" decoding="async">
             </div>
             <h3 class="member-name">Member Name 7</h3>
             <p class="member-role">Documentation</p>
@@ -519,7 +561,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://placehold.co/300x300/C31F33/FFFFFF?text=Member+8" alt="Member 8">
+              <img src="https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Member+8" alt="Member 8" width="165" height="165" loading="lazy" decoding="async">
             </div>
             <h3 class="member-name">Member Name 8</h3>
             <p class="member-role">Documentation</p>
@@ -536,7 +578,11 @@
               <img
                 src="https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png"
                 alt="Education Access visual placeholder"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Image+Unavailable';"
+                width="600"
+                height="400"
+                fetchpriority="high"
+                decoding="async"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Image+Unavailable';"
               >
               <div class="pillar-tag">01 · Donation of Relief goods to the poor</div>
             </div>
@@ -554,9 +600,13 @@
           <article class="pillar-row">
             <div class="pillar-image-box">
               <img
-                src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.pngn"
+                src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png"
                 alt="Healthcare and Nutrition visual placeholder"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=School+Materials';"
+                width="600"
+                height="400"
+                fetchpriority="high"
+                decoding="async"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=School+Materials';"
               >
               <div class="pillar-tag">02 · Donation of School Materials to the poor</div>
             </div>
@@ -576,6 +626,11 @@
               <img
                 src="https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png"
                 alt="Decent Work and Livelihoods visual placeholder"
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Teaching+Quality';"
               >
               <div class="pillar-tag">03 · A middle class student sharing his knowledge to a lower class student.</div>
             </div>
@@ -593,7 +648,11 @@
               <img
                 src="https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg"
                 alt="Safe Housing and Infrastructure visual placeholder"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Transparency';"
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Transparency';"
               >
               <div class="pillar-tag">04 · Government officials passing secret information the public has no idea about.</div>
             </div>
@@ -613,7 +672,11 @@
               <img
                 src="https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png"
                 alt="Social Protection and Partnerships visual placeholder"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF?text=Partnerships';"
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Partnerships';"
               >
               <div class="pillar-tag">05 · Social Partnerships and Teamwork</div>
             </div>
