@@ -666,6 +666,14 @@
   </footer>
 
   <script>
+    // Prevent the browser from restoring the previous scroll position on refresh/back-forward navigation.
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('pageshow', () => {
+      window.scrollTo(0, 0);
+    });
+
     const homeBtn = document.getElementById('homeBtn');
     const CTABtn = document.getElementById('CTABtn');
     const openBtn = document.getElementById('openBtn');
