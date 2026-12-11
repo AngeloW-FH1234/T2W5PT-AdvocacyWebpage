@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://placehold.co" crossorigin>
 
   <link rel="preload" as="image" href="https://media.philstar.com/photos/2026/01/20/a4-1-14_2026-01-20_21-47-19.jpg" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -25,8 +25,64 @@
       --font-arizona: 'Playfair Display', 'Times New Roman', serif;
     }
 
+    /* SDG-inspired abstract page atmosphere: red accents for SDG 1/4
+       and deep blue for SDG 17. Text and heading typography are untouched. */
+    body {
+      background:
+        radial-gradient(ellipse at 8% 18%, rgba(235, 28, 48, 0.13) 0, rgba(235, 28, 48, 0) 31%),
+        radial-gradient(ellipse at 92% 34%, rgba(24, 54, 104, 0.14) 0, rgba(24, 54, 104, 0) 34%),
+        radial-gradient(ellipse at 48% 82%, rgba(195, 31, 51, 0.09) 0, rgba(195, 31, 51, 0) 36%),
+        linear-gradient(135deg, #f7f9ff 0%, #fff7f7 48%, #f3f7ff 100%);
+      background-attachment: fixed;
+    }
+
+    /* Keep the existing hero and banner imagery as they are. */
+    .vision-mission-section,
+    .SocialIssue,
+    .team-page-wrapper,
+    .pillars-section,
+    .site-footer {
+      background-color: rgba(255, 255, 255, 0.78);
+      background-image:
+        radial-gradient(circle at 4% 10%, rgba(235, 28, 48, 0.055) 0, transparent 25%),
+        radial-gradient(circle at 96% 90%, rgba(24, 54, 104, 0.065) 0, transparent 28%);
+      backdrop-filter: blur(2px);
+    }
+
+    .vm-box,
+    .social-issue-box,
+    .social-issue-col-box,
+    .pillar-text-area {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 255, 0.92));
+    }
+
+    .vm-box {
+      border-top: 4px solid var(--SDG1);
+    }
+
+    .social-issue-box,
+    .social-issue-col-box {
+      border-top: 4px solid var(--SDG4);
+    }
+
+    .pillar-text-area {
+      border-left: 4px solid var(--SDG17);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    /* Give paragraph copy a more distinctive, editorial typeface.
+       Existing headings and header-area typography remain unchanged. */
+    body p {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    .Header p,
+    .social-issue-col-header {
+      font-family: 'Roboto', sans-serif;
     }
 
     html, body {
