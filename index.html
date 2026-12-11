@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="no-referrer">
   <title>Breaking the Cycle of Poverty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +28,6 @@
       box-sizing: border-box;
     }
 
-    
     body p {
       font-family: 'Lora', Georgia, serif;
     }
@@ -53,13 +51,12 @@
       overflow-x: hidden;
     }
 
-    
     .vision-mission-section,
     .SocialIssue,
     .team-page-wrapper,
     .pillars-section,
     .site-footer {
-      background-color: transparent;
+      background: transparent !important;
     }
 
     .scroll-box {
@@ -157,7 +154,6 @@
       max-width: 1140px;
       margin: 0 auto;
       padding: 48px 20px 16px 20px;
-      background-color: var(--W);
     }
 
     .vision-mission-grid {
@@ -200,7 +196,6 @@
     .SocialIssue {
       text-align: center;
       padding: 48px 20px;
-      background-color: var(--W);
     }
 
     .SocialIssue h1 {
@@ -252,6 +247,7 @@
       object-fit: cover;
       margin: 0 0 18px 0;
       border: 1px solid rgba(24, 54, 104, 0.25);
+      background-color: #eef3f9;
     }
 
     .social-issue-col-header {
@@ -273,10 +269,6 @@
       .social-issues-row {
         grid-template-columns: 1fr;
       }
-    }
-
-    .member-card2 {
-      text-align: center;
     }
 
     .about-us-banner {
@@ -315,7 +307,6 @@
       margin: 0 auto;
       padding: 48px 24px 80px;
       text-align: center;
-      background-color: var(--W);
     }
 
     .team-intro {
@@ -401,7 +392,6 @@
       }
     }
 
-
     #navContainer {
       position: absolute;
       top: 9px;
@@ -450,7 +440,6 @@
       }
     }
 
-
     .popup-overlay {
       position: fixed;
       inset: 0;
@@ -461,8 +450,6 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-
-
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -479,7 +466,6 @@
       box-shadow: 8px 8px 0px var(--SDG17);
       position: relative;
       text-align: left;
-
       transform: scale(0.85);
       transition: transform 0.25s ease;
     }
@@ -532,7 +518,6 @@
     .pillars-section {
       width: 100%;
       min-height: 100vh;
-      background-color: var(--W);
       padding: 56px 24px 80px 24px;
       box-sizing: border-box;
       text-align: left;
@@ -632,7 +617,6 @@
 
     .site-footer {
       width: 100%;
-      background-color: var(--W);
       text-align: center;
       padding: 24px 20px;
       border-top: 1px solid #e0e0e0;
@@ -645,6 +629,7 @@
       font-weight: 700;
       text-align: center;
     }
+
     .footer-references {
       max-width: 900px;
       margin: 0 auto 22px;
@@ -672,16 +657,6 @@
       color: var(--SDG17);
       text-decoration: underline;
     }
-
-    
-    .vision-mission-section,
-    .SocialIssue,
-    .team-page-wrapper,
-    .pillars-section,
-    .site-footer {
-      background: transparent !important;
-    }
-
   </style>
 </head>
 
@@ -697,7 +672,6 @@
       <button id="openBtn" class="nav-btn">About Us</button>
     </div>
   </nav>
-
 
   <div class="popup-overlay" id="popupOverlay">
     <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
@@ -741,19 +715,19 @@
 
     <div class="social-issues-row">
       <div class="social-issue-col-box">
-        <img class="social-issue-caption-image" src="https://i.ibb.co/0j5qP6w5/935743900-2256387441955195-3679722930340148239-n.png" alt="Image illustrating the education and health gap">
+        <img class="social-issue-caption-image" src="https://i.ibb.co/0j5qP6w5/935743900-2256387441955195-3679722930340148239-n.png" alt="Image illustrating the education and health gap" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Education+and+Health+Gap';">
         <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: THE EDUCATION AND HEALTH GAP<br>CAPTION BY AEDAM</strong></p>
         <p class="social-issue-col-body">They share a single dream: to learn. Yet, the image reveals a stark disparity—one child studies in a dilapidated facility lacking basic resources, while the other is in a well-maintained, modern classroom. Education should be equitable for all.</p>
       </div>
 
       <div class="social-issue-col-box">
-        <img class="social-issue-caption-image" src="https://i.ibb.co/x8fNCZGW/935559365-2230571981211869-8739442740833595988-n.png" alt="Image illustrating social inequality">
+        <img class="social-issue-caption-image" src="https://i.ibb.co/x8fNCZGW/935559365-2230571981211869-8739442740833595988-n.png" alt="Image illustrating social inequality" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Social+Inequality';">
         <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: SOCIAL INEQUALITY<br>CAPTION BY STEF</strong></p>
         <p class="social-issue-col-body">Everyone has expectations they are meant to fulfill, but let us not forget to treat others equally. Some find it easy to rise, while others continue to carry the heavy burden of life’s problems and challenges.</p>
       </div>
 
       <div class="social-issue-col-box">
-        <img class="social-issue-caption-image" src="https://i.ibb.co/mmdgV27/936631896-1589262449625509-2290605441049349528-n-1.png" alt="Image illustrating poverty and financial hardship">
+        <img class="social-issue-caption-image" src="https://i.ibb.co/mmdgV27/936631896-1589262449625509-2290605441049349528-n-1.png" alt="Image illustrating poverty and financial hardship" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Financial+Hardship';">
         <p class="social-issue-col-header"><strong>THE SOCIAL ISSUE: POVERTY AND FINANCIAL HARDSHIP<br>CAPTION BY CJ (REVISED VER.)</strong></p>
         <p class="social-issue-col-body">Life is incredibly difficult. No matter what happens to me, it seems everything still comes with a price. I just keep fighting, day after day. Instead of being able to focus solely on my studies, I’m hit with a relentless, seemingly endless stream of bills and payment deadlines.</p>
       </div>
@@ -785,7 +759,6 @@
     const visionMissionSection = document.getElementById('visionMissionSection');
     const socialIssueSection = document.getElementById('socialIssueSection');
 
-
     const enlightenmentBtn = document.getElementById('enlightenmentBtn');
     const closePopupBtn = document.getElementById('closePopup');
     const popupOverlay = document.getElementById('popupOverlay');
@@ -812,39 +785,6 @@
         closePopup();
       }
     });
-
-
-    const IMAGE_URLS_TO_PREFETCH = [
-      'https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png',
-      'https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png',
-      'https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png',
-      'https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg',
-      'https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png',
-      'https://i.ibb.co/qMMCkHg6/67c9499a-49ca-4e2b-b604-ef6a2f1e26f5.jpg',
-      'https://i.ibb.co/60FZhngB/image.jpg',
-      'https://i.ibb.co/MH1H5Vn/957887104-2610793052778499-8356843241123882065-n.jpg',
-      'https://i.ibb.co/Txtx9CHc/image.jpg',
-      'https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg',
-      'https://i.ibb.co/S4vy9htQ/ed5c48d0-3775-4464-a3eb-608b11153a22.jpg',
-      'https://i.ibb.co/rGT1JrCr/image.jpg',
-      'https://i.ibb.co/ccRZc5Nt/d286316f-135b-4984-aa30-0ba6d12da289.jpg'
-    ];
-
-    function prefetchImages() {
-      IMAGE_URLS_TO_PREFETCH.forEach((url) => {
-        const img = new Image();
-        img.referrerPolicy = 'no-referrer';
-        img.decoding = 'async';
-        img.src = url;
-      });
-    }
-
-
-    if ('requestIdleCallback' in window) {
-      window.addEventListener('load', () => requestIdleCallback(prefetchImages));
-    } else {
-      window.addEventListener('load', () => setTimeout(prefetchImages, 300));
-    }
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
@@ -875,7 +815,7 @@
         <div class="team-featured">
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/qMMCkHg6/67c9499a-49ca-4e2b-b604-ef6a2f1e26f5.jpg" alt="Leigh Jacinthe O. Uy" width="165" height="165" referrerpolicy="no-referrer" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Leigh';">
+              <img src="https://i.ibb.co/qMMCkHg6/67c9499a-49ca-4e2b-b604-ef6a2f1e26f5.jpg" alt="Leigh Jacinthe O. Uy" width="165" height="165" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Leigh';">
             </div>
             <h3 class="member-name">Leigh Jacinthe O. Uy</h3>
             <p class="member-role">Group Leader &amp; Project Coordinator</p>
@@ -887,7 +827,7 @@
         <div class="team-grid">
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/60FZhngB/image.jpg" alt="Joseph Angelo J. Almeñana" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Angelo';">
+              <img src="https://i.ibb.co/60FZhngB/image.jpg" alt="Joseph Angelo J. Almeñana" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Angelo';">
             </div>
             <h3 class="member-name">Joseph Angelo J. Almeñana</h3>
             <p class="member-role">Main coder</p>
@@ -895,7 +835,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/MH1H5Vn/957887104-2610793052778499-8356843241123882065-n.jpg" alt="Miguel Angel E. Suya" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Miguel';">
+              <img src="https://i.ibb.co/MH1H5Vn/957887104-2610793052778499-8356843241123882065-n.jpg" alt="Miguel Angel E. Suya" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Miguel';">
             </div>
             <h3 class="member-name">Miguel Angel E. Suya</h3>
             <p class="member-role">Secondary Coder</p>
@@ -903,7 +843,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/Txtx9CHc/image.jpg" alt="Rhian Karylle M. Mejia" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Rhian';">
+              <img src="https://i.ibb.co/Txtx9CHc/image.jpg" alt="Rhian Karylle M. Mejia" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Rhian';">
             </div>
             <h3 class="member-name">Rhian Karylle M. Mejia</h3>
             <p class="member-role">Reasearcher</p>
@@ -911,7 +851,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg" alt="Stefany Adia M. Enot" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Stefany';">
+              <img src="https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg" alt="Stefany Adia M. Enot" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Stefany';">
             </div>
             <h3 class="member-name">Stefany Adia M. Enot</h3>
             <p class="member-role">Photographer &amp; Reasearcher</p>
@@ -919,7 +859,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/S4vy9htQ/ed5c48d0-3775-4464-a3eb-608b11153a22.jpg" alt="Samantha Erin D. Fernandez" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Samantha';">
+              <img src="https://i.ibb.co/S4vy9htQ/ed5c48d0-3775-4464-a3eb-608b11153a22.jpg" alt="Samantha Erin D. Fernandez" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Samantha';">
             </div>
             <h3 class="member-name">Samantha Erin D. Fernandez</h3>
             <p class="member-role">Reasearcher</p>
@@ -927,7 +867,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/rGT1JrCr/image.jpg" alt="Aedam Joshua C. Aguinaldo" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Aedam';">
+              <img src="https://i.ibb.co/rGT1JrCr/image.jpg" alt="Aedam Joshua C. Aguinaldo" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Aedam';">
             </div>
             <h3 class="member-name">Aedam Joshua C. Aguinaldo</h3>
             <p class="member-role">Reasearcher</p>
@@ -935,7 +875,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/ccRZc5Nt/d286316f-135b-4984-aa30-0ba6d12da289.jpg" alt="Christofer John P. Eballa" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=CJ';">
+              <img src="https://i.ibb.co/ccRZc5Nt/d286316f-135b-4984-aa30-0ba6d12da289.jpg" alt="Christofer John P. Eballa" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=CJ';">
             </div>
             <h3 class="member-name">Christofer John P. Eballa</h3>
             <p class="member-role">Reasearcher</p>
@@ -951,24 +891,23 @@
             <div class="pillar-image-box">
               <img
                 src="https://i.ibb.co/tw9zJc1L/935984389-1471998307677122-793870266207818476-n-1.png"
-                alt="Education Access visual placeholder"
+                alt="Donation of relief goods to the poor"
                 width="600"
                 height="400"
-                referrerpolicy="no-referrer"
                 fetchpriority="high"
                 decoding="async"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Image+Unavailable';"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Donation+Drives';"
               >
               <div class="pillar-tag">01 · Donation of Relief goods to the poor</div>
             </div>
             <div class="pillar-text-area">
               <h2 class="pillar-title">Donation Drives</h2>
-              <p class="pillar-paragraph">Health Is Everyone’s Right Everyone 
-                should have an equal opportunity to access healthcare services, 
-                regardless of their economic status. We can help by supporting 
-                community health programs—for instance, by providing donations 
-                to those in need, assisting individuals who are sick, and more. 
-                </p>
+              <p class="pillar-paragraph">Health Is Everyone’s Right Everyone
+                should have an equal opportunity to access healthcare services,
+                regardless of their economic status. We can help by supporting
+                community health programs—for instance, by providing donations
+                to those in need, assisting individuals who are sick, and more.
+              </p>
             </div>
           </article>
 
@@ -976,11 +915,9 @@
             <div class="pillar-image-box">
               <img
                 src="https://i.ibb.co/VYG8Ryft/937456816-1710436900798426-1904778405595189959-n.png"
-                alt="Healthcare and Nutrition visual placeholder"
+                alt="Donation of school materials to the poor"
                 width="600"
                 height="400"
-                referrerpolicy="no-referrer"
-                fetchpriority="high"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=School+Materials';"
               >
@@ -988,12 +925,12 @@
             </div>
             <div class="pillar-text-area">
               <h2 class="pillar-title">Education for all!</h2>
-              <p class="pillar-paragraph">Education is a right for everyone, 
-              not just a privileged few. By sharing school supplies, tutoring 
-              fellow children, and supporting students in need, we can provide 
-              everyone with an equal opportunity to learn. One example of this 
+              <p class="pillar-paragraph">Education is a right for everyone,
+              not just a privileged few. By sharing school supplies, tutoring
+              fellow children, and supporting students in need, we can provide
+              everyone with an equal opportunity to learn. One example of this
               is SSI’s "Educarement" program, in which SSI students provide academic
-              support to children who need help with their studies. CALL TO ACTION </p>
+              support to children who need help with their studies. CALL TO ACTION</p>
             </div>
           </article>
 
@@ -1001,11 +938,9 @@
             <div class="pillar-image-box">
               <img
                 src="https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png"
-                alt="Decent Work and Livelihoods visual placeholder"
+                alt="A middle class student sharing knowledge with a lower class student"
                 width="600"
                 height="400"
-                referrerpolicy="no-referrer"
-                loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Teaching+Quality';"
               >
@@ -1014,9 +949,9 @@
             <div class="pillar-text-area">
               <h2 class="pillar-title">Teaching Quality Education</h2>
               <p class="pillar-paragraph">Sharing Knowledge and Skills
-              Knowledge and skills can be the key to a better future—achieved by teaching others, 
-              sharing what has been learned, and assisting those who struggle with their studies. 
-              Through this support, no one will be left behind due to a lack of funds or a lack of opportunity to pursue an education. </p>
+              Knowledge and skills can be the key to a better future—achieved by teaching others,
+              sharing what has been learned, and assisting those who struggle with their studies.
+              Through this support, no one will be left behind due to a lack of funds or a lack of opportunity to pursue an education.</p>
             </div>
           </article>
 
@@ -1024,11 +959,9 @@
             <div class="pillar-image-box">
               <img
                 src="https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg"
-                alt="Safe Housing and Infrastructure visual placeholder"
+                alt="Government transparency and public funds"
                 width="600"
                 height="400"
-                referrerpolicy="no-referrer"
-                loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Transparency';"
               >
@@ -1037,11 +970,11 @@
             <div class="pillar-text-area">
               <h2 class="pillar-title">NO SECRETS IN PUBLIC FUNDS</h2>
               <p class="pillar-paragraph">No Secrets Regarding Public Funds
-              Public funds are the people’s money; therefore, it is only fitting 
-              that their use be transparent and responsible. These funds must be 
-              utilized to address the needs of the citizenry. They should not be used 
+              Public funds are the people’s money; therefore, it is only fitting
+              that their use be transparent and responsible. These funds must be
+              utilized to address the needs of the citizenry. They should not be used
               for the personal gain of officials, but rather for the needs of the people—such
-              as education, healthcare, food, and assistance for families in need.          </p>
+              as education, healthcare, food, and assistance for families in need.</p>
             </div>
           </article>
 
@@ -1049,11 +982,9 @@
             <div class="pillar-image-box">
               <img
                 src="https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png"
-                alt="Social Protection and Partnerships visual placeholder"
+                alt="Social partnerships and teamwork"
                 width="600"
                 height="400"
-                referrerpolicy="no-referrer"
-                loading="lazy"
                 decoding="async"
                 style="object-position: center 25%;"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Partnerships';"
@@ -1062,11 +993,11 @@
             </div>
             <div class="pillar-text-area">
               <h2 class="pillar-title">Social Protection &amp; Community Partnerships</h2>
-              <p class="pillar-paragraph">Beyond Differences, 
-              United for Equality: We can unite to fight inequality in society. 
-              Through cooperation, respect, and acceptance of each other. 
-              We can show that every person is important and that everyone 
-              should be accepted and have equal rights and opportunities in society. </p>
+              <p class="pillar-paragraph">Beyond Differences,
+              United for Equality: We can unite to fight inequality in society.
+              Through cooperation, respect, and acceptance of each other.
+              We can show that every person is important and that everyone
+              should be accepted and have equal rights and opportunities in society.</p>
             </div>
           </article>
         </div>
