@@ -105,6 +105,17 @@
       color: var(--SUBCOLOR);
     }
 
+    .Header .hero-intro {
+      max-width: 780px;
+      margin: 22px auto 0 auto;
+      font-size: clamp(14.5px, 1.8vw, 17px);
+      line-height: 1.7;
+      color: var(--W);
+      background: rgba(24, 54, 104, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 18px 24px;
+    }
+
     .vision-mission-section {
       max-width: 1140px;
       margin: 0 auto;
@@ -616,6 +627,7 @@
   <main class="Header" id="mainScreen">
     <h1>Breaking the cycle of poverty</h1>
     <p class="subtitle">December 11, 2026</p>
+    <p class="hero-intro"><strong>Introduction:</strong> Poverty is more than a lack of money; it is a lack of basic necessities, education and health care. Many individuals and families experience this every day. They try to improve the life conditions for themselves or their family. Because of financial difficulty and social inequalities, these create a major issue in the country, preventing them from their wanted achievements or future doings. Through this website, we aim to spread awareness about poverty and the hidden difficulties of Filipino individuals and families.</p>
   </main>
 
   <section class="vision-mission-section" id="visionMissionSection" aria-label="Vision and Mission">
@@ -744,7 +756,7 @@
 
     function openHomePage() {
       mainScreen.classList.remove('white-page');
-      mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p>';
+      mainScreen.innerHTML = '<h1>Breaking the cycle of poverty</h1><p class="subtitle">December 11, 2026</p><p class="hero-intro"><strong>Introduction:</strong> Poverty is more than a lack of money; it is a lack of basic necessities, education and health care. Many individuals and families experience this every day. They try to improve the life conditions for themselves or their family. Because of financial difficulty and social inequalities, these create a major issue in the country, preventing them from their wanted achievements or future doings. Through this website, we aim to spread awareness about poverty and the hidden difficulties of Filipino individuals and families.</p>';
       visionMissionSection.style.display = 'block';
       socialIssueSection.style.display = 'block';
       window.scrollTo(0, 0);
