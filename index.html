@@ -25,51 +25,6 @@
       --font-arizona: 'Playfair Display', 'Times New Roman', serif;
     }
 
-    /* SDG-inspired abstract page atmosphere: red accents for SDG 1/4
-       and deep blue for SDG 17. Text and heading typography are untouched. */
-    body {
-      background:
-        radial-gradient(ellipse at 8% 18%, rgba(235, 28, 48, 0.13) 0, rgba(235, 28, 48, 0) 31%),
-        radial-gradient(ellipse at 92% 34%, rgba(24, 54, 104, 0.14) 0, rgba(24, 54, 104, 0) 34%),
-        radial-gradient(ellipse at 48% 82%, rgba(195, 31, 51, 0.09) 0, rgba(195, 31, 51, 0) 36%),
-        linear-gradient(135deg, #f7f9ff 0%, #fff7f7 48%, #f3f7ff 100%);
-      background-attachment: fixed;
-    }
-
-    /* Keep the existing hero and banner imagery as they are. */
-    .vision-mission-section,
-    .SocialIssue,
-    .team-page-wrapper,
-    .pillars-section,
-    .site-footer {
-      background-color: rgba(255, 255, 255, 0.78);
-      background-image:
-        radial-gradient(circle at 4% 10%, rgba(235, 28, 48, 0.055) 0, transparent 25%),
-        radial-gradient(circle at 96% 90%, rgba(24, 54, 104, 0.065) 0, transparent 28%);
-      backdrop-filter: blur(2px);
-    }
-
-    .vm-box,
-    .social-issue-box,
-    .social-issue-col-box,
-    .pillar-text-area {
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 255, 0.92));
-    }
-
-    .vm-box {
-      border-top: 4px solid var(--SDG1);
-    }
-
-    .social-issue-box,
-    .social-issue-col-box {
-      border-top: 4px solid var(--SDG4);
-    }
-
-    .pillar-text-area {
-      border-left: 4px solid var(--SDG17);
-    }
-
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -89,9 +44,23 @@
       margin: 0;
       padding: 0;
       font-family: 'Roboto', sans-serif;
-      background-color: var(--W);
+      background-color: #f6f7fb;
+      background-image:
+        linear-gradient(135deg, transparent 0 82%, rgba(24, 54, 104, 0.07) 82% 89%, transparent 89%),
+        linear-gradient(45deg, transparent 0 86%, rgba(235, 28, 48, 0.06) 86% 92%, transparent 92%),
+        linear-gradient(180deg, #ffffff, #f5f7fb);
+      background-attachment: fixed;
       color: var(--SDG17);
       overflow-x: hidden;
+    }
+
+    /* Let the simple page background show between the existing content cards. */
+    .vision-mission-section,
+    .SocialIssue,
+    .team-page-wrapper,
+    .pillars-section,
+    .site-footer {
+      background-color: transparent;
     }
 
     .scroll-box {
