@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Breaking the Cycle of Poverty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -649,15 +650,20 @@
       'https://i.ibb.co/prJvwq7j/937508319-2046567176007730-6337195729503892642-n-1.png',
       'https://i.ibb.co/4nwxGp4F/926070745-1906514880709914-65177081055145007-n.jpg',
       'https://i.ibb.co/RGdhQzd5/939197177-1025532346549191-5441198649952001181-n.png',
+      'https://i.ibb.co/qMMCkHg6/67c9499a-49ca-4e2b-b604-ef6a2f1e26f5.jpg',
       'https://i.ibb.co/60FZhngB/image.jpg',
+      'https://i.ibb.co/MH1H5Vn/957887104-2610793052778499-8356843241123882065-n.jpg',
       'https://i.ibb.co/Txtx9CHc/image.jpg',
       'https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg',
-      'https://i.ibb.co/rGT1JrCr/image.jpg'
+      'https://i.ibb.co/S4vy9htQ/ed5c48d0-3775-4464-a3eb-608b11153a22.jpg',
+      'https://i.ibb.co/rGT1JrCr/image.jpg',
+      'https://i.ibb.co/ccRZc5Nt/d286316f-135b-4984-aa30-0ba6d12da289.jpg'
     ];
 
     function prefetchImages() {
       IMAGE_URLS_TO_PREFETCH.forEach((url) => {
         const img = new Image();
+        img.referrerPolicy = 'no-referrer';
         img.decoding = 'async';
         img.src = url;
       });
@@ -697,8 +703,7 @@
         <div class="team-featured">
           <div class="member-card">
             <div class="member-avatar">
-              <!-- TODO: Replace with direct https://i.ibb.co/... link for Leigh (from https://ibb.co/d00tGNpZ) -->
-              <img src="https://placehold.co/300x300/183668/FFFFFF.webp?text=Leigh" alt="Leigh Jacinthe O. Uy" width="165" height="165" decoding="async" fetchpriority="high">
+              <img src="https://i.ibb.co/qMMCkHg6/67c9499a-49ca-4e2b-b604-ef6a2f1e26f5.jpg" alt="Leigh Jacinthe O. Uy" width="165" height="165" referrerpolicy="no-referrer" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Leigh';">
             </div>
             <h3 class="member-name">Leigh Jacinthe O. Uy</h3>
             <p class="member-role">Group Leader &amp; Project Coordinator</p>
@@ -710,7 +715,7 @@
         <div class="team-grid">
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/60FZhngB/image.jpg" alt="Joseph Angelo J. Almeñana" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Angelo';">
+              <img src="https://i.ibb.co/60FZhngB/image.jpg" alt="Joseph Angelo J. Almeñana" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Angelo';">
             </div>
             <h3 class="member-name">Joseph Angelo J. Almeñana</h3>
             <p class="member-role">Main coder</p>
@@ -718,8 +723,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <!-- TODO: Replace with direct https://i.ibb.co/... link for Miguel (from https://ibb.co/s414Jwj) -->
-              <img src="https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Miguel" alt="Miguel Angel E. Suya" width="165" height="165" decoding="async">
+              <img src="https://i.ibb.co/MH1H5Vn/957887104-2610793052778499-8356843241123882065-n.jpg" alt="Miguel Angel E. Suya" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Miguel';">
             </div>
             <h3 class="member-name">Miguel Angel E. Suya</h3>
             <p class="member-role">Secondary Coder</p>
@@ -727,7 +731,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/Txtx9CHc/image.jpg" alt="Rhian Karylle M. Mejia" width="165" height="165" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Rhian';">
+              <img src="https://i.ibb.co/Txtx9CHc/image.jpg" alt="Rhian Karylle M. Mejia" width="165" height="165" referrerpolicy="no-referrer" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/009DFF/FFFFFF.webp?text=Rhian';">
             </div>
             <h3 class="member-name">Rhian Karylle M. Mejia</h3>
             <p class="member-role"></p>
@@ -735,7 +739,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg" alt="Stefany Adia M. Enot" width="165" height="165" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Stefany';">
+              <img src="https://i.ibb.co/WpdZ4HsJ/532c693d-616e-4b0b-973a-800e98c74043.jpg" alt="Stefany Adia M. Enot" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/183668/FFFFFF.webp?text=Stefany';">
             </div>
             <h3 class="member-name">Stefany Adia M. Enot</h3>
             <p class="member-role">Copywriter &amp; Translator</p>
@@ -743,8 +747,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <!-- TODO: Replace with direct https://i.ibb.co/... link for Samantha (from https://ibb.co/W4K5YbkD) -->
-              <img src="https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Samantha" alt="Samantha Erin D. Fernandez" width="165" height="165" loading="lazy" decoding="async">
+              <img src="https://i.ibb.co/S4vy9htQ/ed5c48d0-3775-4464-a3eb-608b11153a22.jpg" alt="Samantha Erin D. Fernandez" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/EB1C30/FFFFFF.webp?text=Samantha';">
             </div>
             <h3 class="member-name">Samantha Erin D. Fernandez</h3>
             <p class="member-role">Community Outreach</p>
@@ -752,7 +755,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <img src="https://i.ibb.co/rGT1JrCr/image.jpg" alt="Aedam Joshua C. Aguinaldo" width="165" height="165" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Aedam';">
+              <img src="https://i.ibb.co/rGT1JrCr/image.jpg" alt="Aedam Joshua C. Aguinaldo" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=Aedam';">
             </div>
             <h3 class="member-name">Aedam Joshua C. Aguinaldo</h3>
             <p class="member-role">Documentation</p>
@@ -760,8 +763,7 @@
 
           <div class="member-card">
             <div class="member-avatar">
-              <!-- TODO: Replace with direct https://i.ibb.co/... link for CJ (from https://ibb.co/wN8PNHKC) -->
-              <img src="https://placehold.co/300x300/C31F33/FFFFFF.webp?text=CJ" alt="Christofer John P. Eballa" width="165" height="165" loading="lazy" decoding="async">
+              <img src="https://i.ibb.co/ccRZc5Nt/d286316f-135b-4984-aa30-0ba6d12da289.jpg" alt="Christofer John P. Eballa" width="165" height="165" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x300/C31F33/FFFFFF.webp?text=CJ';">
             </div>
             <h3 class="member-name">Christofer John P. Eballa</h3>
             <p class="member-role">Documentation</p>
@@ -780,6 +782,7 @@
                 alt="Education Access visual placeholder"
                 width="600"
                 height="400"
+                referrerpolicy="no-referrer"
                 fetchpriority="high"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Image+Unavailable';"
@@ -804,6 +807,7 @@
                 alt="Healthcare and Nutrition visual placeholder"
                 width="600"
                 height="400"
+                referrerpolicy="no-referrer"
                 fetchpriority="high"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=School+Materials';"
@@ -828,6 +832,7 @@
                 alt="Decent Work and Livelihoods visual placeholder"
                 width="600"
                 height="400"
+                referrerpolicy="no-referrer"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Teaching+Quality';"
@@ -850,6 +855,7 @@
                 alt="Safe Housing and Infrastructure visual placeholder"
                 width="600"
                 height="400"
+                referrerpolicy="no-referrer"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/183668/FFFFFF.webp?text=Transparency';"
@@ -874,6 +880,7 @@
                 alt="Social Protection and Partnerships visual placeholder"
                 width="600"
                 height="400"
+                referrerpolicy="no-referrer"
                 loading="lazy"
                 decoding="async"
                 style="object-position: center 25%;"
